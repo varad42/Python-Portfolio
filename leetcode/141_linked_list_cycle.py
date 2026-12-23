@@ -14,8 +14,6 @@ def hasCycle(head):
             current = current.next
     return False
 
-
-
 d = ListNode(-4)
 c = ListNode(0, d)
 b = ListNode(2, c)
@@ -26,6 +24,45 @@ d.next = b
 print(hasCycle(a))                                      # True
 print(hasCycle(ListNode(1, ListNode(1, ListNode(2)))))  # False
 print(hasCycle(None))                                   # False
+
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def hasCycle(head):
+    fast = head
+    slow = head
+
+    while fast and fast.next:
+        fast = fast.next.next
+        slow = slow.next
+
+        if fast == slow:
+            return True
+    return False
+
+
+d = ListNode(-4)
+c = ListNode(0, d)
+b = ListNode(2, c)
+a = ListNode(3, b)
+d.next = b                       # creates the cycle
+
+print(hasCycle(a))                                      # True
+print(hasCycle(ListNode(1, ListNode(1, ListNode(2)))))  # False
+print(hasCycle(None))                                   # False
+print(hasCycle(ListNode(1)))                            # False
+
+
+
+
+
+
+
+
+
 
 
 
